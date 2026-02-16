@@ -278,10 +278,14 @@ auth_hooks = [
 ]
 
 
-
 fixtures = [
     "Custom Field",
     "Property Setter",
-    "Role"
+    "Role",
+    "Workflow",
+    "Workflow State",
+    "Workflow Action",
+    "Web Form"
 ]
+
 
