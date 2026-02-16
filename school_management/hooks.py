@@ -247,3 +247,41 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+website_route_rules = [
+    {
+        "from_route": "/attendance-report",
+        "to_route": "attendance_report"
+    }
+]
+
+
+scheduler_events = {
+    "daily": [
+        "school_management.api.check_consecutive_absence",
+        "school_management.api.calculate_school_dashboard"
+    ]
+}
+
+
+doc_events = {
+    "Exam Result": {
+        "before_save": "school_management.api.calculate_result",
+        "before_submit": "school_management.api.calculate_result"
+    }
+}
+
+jwt_secret = "school_management_secret_key"
+jwt_expiry_hours = 24
+
+auth_hooks = [
+    "school_management.utils.jwt_auth.jwt_authenticate"
+]
+
+
+
+fixtures = [
+    "Custom Field",
+    "Property Setter",
+    "Role"
+]
+

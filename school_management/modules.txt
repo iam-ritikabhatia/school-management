@@ -1,1 +1,6 @@
 School Management
+School
+Teachers
+Courses
+Attendance
+Exams

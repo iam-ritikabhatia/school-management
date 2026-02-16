@@ -1,0 +1,39 @@
+<h2>Attendance Report</h2>
+
+<form method="get">
+    <label>Select Class:</label>
+    <select name="student_class">
+        <option value="">-- Select Class --</option>
+        <option value="10A" {% if selected_class == "10A" %}selected{% endif %}>10A</option>
+        <option value="10B" {% if selected_class == "10B" %}selected{% endif %}>10B</option>
+        <option value="10C" {% if selected_class == "10C" %}selected{% endif %}>10C</option>
+    </select>
+    <button type="submit">View Report</button>
+</form>
+
+
+<hr>
+
+{% if students %}
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Student Name</th>
+        <th>Total Days</th>
+        <th>Present Days</th>
+        <th>Attendance %</th>
+    </tr>
+
+    {% for s in students %}
+    <tr>
+        <td>{{ s.student_name }}</td>
+        <td>{{ s.total_days }}</td>
+        <td>{{ s.present_days }}</td>
+        <td>{{ s.percentage }}%</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% else %}
+<p>No data found.</p>
+{% endif %}
